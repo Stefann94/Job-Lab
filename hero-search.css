@@ -1,0 +1,189 @@
+.hero-search-top {
+    position: relative;
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: var(--surface);
+    margin-top: -4rem; /* Lipire de navbar */
+    padding-top: 12vh;
+    overflow: hidden;
+}
+
+/* CONTAINERUL ASIMETRIC DE FUNDAL */
+.hero-main-shape {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 85%; /* Nu ocupă tot, lăsăm spațiu jos */
+    background: #f0f0f0; /* Light mode: Fundal deschis */
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+
+body.dark-mode .hero-main-shape {
+    background: #000; /* Dark mode: Negru */
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2; /* Light mode: Mai transparentă pentru a fi "albă" */
+    filter: grayscale(100%) brightness(1.2); /* Mai luminoasă pe light */
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .hero-bg-img {
+    opacity: 0.5;
+    filter: grayscale(100%) brightness(1);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* Gradient adaptabil pentru a păstra lizibilitatea titlului */
+    background: linear-gradient(to right, rgba(240, 240, 240, 0.9), transparent);
+}
+
+body.dark-mode .hero-overlay {
+    background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);
+}
+
+/* CONTENT WRAPPER */
+.search-wrapper {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    z-index: 10; /* Peste fundal */
+}
+
+.main-title {
+    font-family: 'Bricolage Grotesk', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    color: #1a1c1e; /* Text închis pe Light Mode */
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+body.dark-mode .main-title {
+    color: #ffffff; /* Alb pe Dark Mode */
+}
+
+.sub-title-industrial {
+    color: rgba(0, 0, 0, 0.6); /* Text închis pe Light Mode */
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+body.dark-mode .sub-title-industrial {
+    color: rgba(255,255,255,0.7);
+}
+
+.accent-text {
+    color: var(--accent);
+}
+
+/* SEARCH BOX - SINCRONIZAT CU NAVBAR */
+.search-box-wild {
+    background: var(--nav-bg, #ffffff);
+    clip-path: polygon(1% 0%, 100% 5%, 99% 100%, 0% 92%);
+    box-shadow: 20px 20px 0px var(--accent);
+    padding: 1.5rem 2.5rem;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .search-box-wild {
+    background: var(--nav-bg, #1a1c1e);
+    box-shadow: 20px 20px 0px var(--accent);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.input-group label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.industrial-input {
+    border: none;
+    background: transparent;
+    font-family: 'Bricolage Grotesk', sans-serif;
+    font-size: 1.3rem;
+    color: var(--text-main);
+    outline: none;
+    width: 100%;
+}
+
+.input-divider {
+    width: 1px;
+    height: 50px;
+    background: var(--text-main);
+    opacity: 0.15;
+}
+
+/* BUTONUL */
+.search-submit-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1.2rem 3rem;
+    cursor: pointer;
+    font-family: 'Bricolage Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    transition: 0.3s;
+}
+
+.search-submit-btn:hover {
+    background: #000;
+    transform: translateY(-5px);
+}
+
+/* TAGS */
+.quick-tags-minimal {
+    margin-top: 3rem;
+    display: flex;
+    gap: 25px;
+}
+
+.quick-tags-minimal a {
+    font-family: 'Space Mono', monospace;
+    color: #1a1c1e; /* Închis pe light */
+    opacity: 0.6;
+    text-decoration: none;
+}
+
+body.dark-mode .quick-tags-minimal a {
+    color: #ffffff; /* Alb pe dark */
+}
+
+.quick-tags-minimal a:hover {
+    opacity: 1;
+    color: var(--accent);
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .hero-main-shape { height: 100%; clip-path: none; }
+    .search-form { flex-direction: column; gap: 2rem; }
+    .input-divider { display: none; }
+    .search-box-wild { clip-path: none; padding: 2rem; }
+    .search-submit-btn { width: 100%; }
+}
