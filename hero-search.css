@@ -5,8 +5,8 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    background: var(--surface);
-    margin-top: -4rem; /* Lipire de navbar */
+    background: var(--surface-light); /* Folosim variabila din main */
+    margin-top: -4rem; 
     padding-top: 12vh;
     overflow: hidden;
 }
@@ -17,23 +17,23 @@
     top: 0;
     right: 0;
     width: 100%;
-    height: 85%; /* Nu ocupă tot, lăsăm spațiu jos */
-    background: #f0f0f0; /* Light mode: Fundal deschis */
+    height: 85%; 
+    background: #f0f0f0; 
     clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
     z-index: 1;
     transition: background 0.3s ease;
 }
 
 body.dark-mode .hero-main-shape {
-    background: #000; /* Dark mode: Negru */
+    background: #000; 
 }
 
 .hero-bg-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.2; /* Light mode: Mai transparentă pentru a fi "albă" */
-    filter: grayscale(100%) brightness(1.2); /* Mai luminoasă pe light */
+    opacity: 0.2; 
+    filter: grayscale(100%) brightness(1.2); 
     transition: all 0.3s ease;
 }
 
@@ -45,7 +45,6 @@ body.dark-mode .hero-bg-img {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    /* Gradient adaptabil pentru a păstra lizibilitatea titlului */
     background: linear-gradient(to right, rgba(240, 240, 240, 0.9), transparent);
 }
 
@@ -58,7 +57,7 @@ body.dark-mode .hero-overlay {
     position: relative;
     width: 90%;
     max-width: 1200px;
-    z-index: 10; /* Peste fundal */
+    z-index: 10; 
 }
 
 .main-title {
@@ -66,17 +65,17 @@ body.dark-mode .hero-overlay {
     font-size: clamp(3rem, 7vw, 5.5rem);
     font-weight: 800;
     line-height: 0.9;
-    color: #1a1c1e; /* Text închis pe Light Mode */
+    color: #1a1c1e; 
     text-transform: uppercase;
     margin-bottom: 1rem;
 }
 
 body.dark-mode .main-title {
-    color: #ffffff; /* Alb pe Dark Mode */
+    color: #ffffff; 
 }
 
 .sub-title-industrial {
-    color: rgba(0, 0, 0, 0.6); /* Text închis pe Light Mode */
+    color: rgba(0, 0, 0, 0.6); 
     font-family: 'Space Mono', monospace;
     font-size: 1.1rem;
     margin-bottom: 3rem;
@@ -93,16 +92,11 @@ body.dark-mode .sub-title-industrial {
 
 /* SEARCH BOX - SINCRONIZAT CU NAVBAR */
 .search-box-wild {
-    background: var(--nav-bg, #ffffff);
+    background: var(--nav-bg); /* Navy profund */
     clip-path: polygon(1% 0%, 100% 5%, 99% 100%, 0% 92%);
     box-shadow: 20px 20px 0px var(--accent);
     padding: 1.5rem 2.5rem;
     transition: all 0.3s ease;
-}
-
-body.dark-mode .search-box-wild {
-    background: var(--nav-bg, #1a1c1e);
-    box-shadow: 20px 20px 0px var(--accent);
 }
 
 .search-form {
@@ -118,6 +112,7 @@ body.dark-mode .search-box-wild {
     color: var(--accent);
     display: block;
     margin-bottom: 8px;
+    text-transform: uppercase;
 }
 
 .industrial-input {
@@ -125,19 +120,30 @@ body.dark-mode .search-box-wild {
     background: transparent;
     font-family: 'Bricolage Grotesk', sans-serif;
     font-size: 1.3rem;
-    color: var(--text-main);
+    font-weight: 600;
+    color: var(--surface-light); /* Textul scris e galben industrial pe fundal navy */
     outline: none;
     width: 100%;
+    caret-color: var(--accent); /* Cursorul care clipește e portocaliu */
+}
+body.dark-mode .industrial-input {
+    color: var(--accent); /* În Dark Mode, ce scrii apare direct portocaliu */
+}
+/* Placeholder font styling */
+.industrial-input::placeholder {
+    font-family: 'Bricolage Grotesk', sans-serif;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 400;
 }
 
 .input-divider {
     width: 1px;
     height: 50px;
-    background: var(--text-main);
-    opacity: 0.15;
+    background: var(--accent);
+    opacity: 0.3;
 }
 
-/* BUTONUL */
+/* BUTONUL SEARCH REPARAT */
 .search-submit-btn {
     background: var(--accent);
     color: white;
@@ -147,15 +153,23 @@ body.dark-mode .search-box-wild {
     font-family: 'Bricolage Grotesk', sans-serif;
     font-weight: 800;
     font-size: 1.1rem;
+    text-transform: uppercase;
     clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
-    transition: 0.3s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
 }
 
 .search-submit-btn:hover {
-    background: #000;
-    transform: translateY(-5px);
+    background: var(--surface-light); 
+    color: var(--nav-bg); /* Text Navy pentru contrast pe galben */
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px -10px var(--accent);
 }
-
+body.dark-mode .search-submit-btn:hover {
+    background: var(--surface-elevated); /* Gri-albastru metalic */
+    color: var(--text-main); 
+    box-shadow: 0 10px 20px -10px var(--accent);
+}
 /* TAGS */
 .quick-tags-minimal {
     margin-top: 3rem;
@@ -165,13 +179,15 @@ body.dark-mode .search-box-wild {
 
 .quick-tags-minimal a {
     font-family: 'Space Mono', monospace;
-    color: #1a1c1e; /* Închis pe light */
+    font-weight: 600;
+    color: #1a1c1e; 
     opacity: 0.6;
     text-decoration: none;
+    font-size: 0.9rem;
 }
 
 body.dark-mode .quick-tags-minimal a {
-    color: #ffffff; /* Alb pe dark */
+    color: #ffffff; 
 }
 
 .quick-tags-minimal a:hover {
