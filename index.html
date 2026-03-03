@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job-Lab</title>
+    <title>Job-Lab | Industrial Search</title>
+    
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="hero-search.css">
+    
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesk:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body class="dark-mode">
-<body>
 
     <div id="navbar-placeholder"></div>
 
@@ -31,17 +32,24 @@
                 </div>
 
                 <div class="search-box-wild">
-                    <form class="search-form">
+                    <form class="search-form" autocomplete="off">
+                        
                         <div class="input-group">
                             <label>DOMENIU ACTIVITATE</label>
-                            <input type="text" placeholder="Ex: Inginerie, Management..." class="industrial-input">
+                            <input type="text" id="input-domeniu" placeholder="Ex: Inginerie, Management..." class="industrial-input">
+                            
+                            <!-- LISTĂ SUGESTII ASIMETRICĂ -->
+                            <div id="suggestions-domeniu" class="suggestions-list"></div>
                         </div>
                         
                         <div class="input-divider"></div>
 
                         <div class="input-group">
                             <label>LOCALITATE</label>
-                            <input type="text" placeholder="Oraș sau Județ" class="industrial-input">
+                            <input type="text" id="input-localitate" placeholder="Oraș sau Județ" class="industrial-input">
+
+                            <!-- LISTĂ SUGESTII ASIMETRICĂ -->
+                            <div id="suggestions-localitate" class="suggestions-list"></div>
                         </div>
 
                         <button type="submit" class="search-submit-btn">
@@ -63,6 +71,7 @@
     <div id="footer-placeholder"></div>
 
     <script src="componente.js"></script>
+    <script src="hero-search.js"></script>
     <script src="intro.js"></script>
 </body>
 </html>
